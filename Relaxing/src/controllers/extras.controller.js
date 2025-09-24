@@ -21,9 +21,9 @@ exports.getAyuda = async (req, res) => {
 };
 
 // Enviar consulta a soporte
-exports.enviarConsulta = async (req, res) => {
+exports.consultaData = async (req, res) => {
     try {
-        const resultado = await extrasService.enviarConsulta(req.body);
+        const resultado = await extrasService.consultaData(req.body);
         res.status(201).json(resultado);
     } catch (error) {
         res.status(500).json({ message: 'Error al enviar consulta', error });

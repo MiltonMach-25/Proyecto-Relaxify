@@ -1,5 +1,6 @@
 const express = require('express');
 require('dotenv').config();
+const db = require('./config/db.config');
 
 // Importar rutas
 const authRoutes = require('./routes/auth.routes');
@@ -24,7 +25,7 @@ app.use(express.json());
 
 // Montaje de rutas con prefijo /api
 app.use('/api/auth', authRoutes);
-app.use('/api/users', userRoutes);
+app.use('/api/user', userRoutes);
 app.use('/api/relax', relaxRoutes);
 app.use('/api/datos', datosRoutes);
 app.use('/api/conductor', conductorRoutes);
@@ -39,10 +40,16 @@ app.use('/api/extras', extrasRoutes);
 
 // Ruta raíz para probar
 app.get('/', (req, res) => {
-    res.send('API Relaxify funcionando');
+  res.send('API Relaxify funcionando en Express + MySQL');
 });
 
-// Arrancar servidor
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en http://localhost:${PORT}`);
+// Arrancar servidor y probar conexión DB
+app.listen(PORT, async () => {
+  try {
+    await db.query('SELECT 1');
+    console.log('Conexión a la base de datos establecida');
+  } catch (err) {
+    console.error('Error en la conexión a la base de datos:', err.message);
+  }
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

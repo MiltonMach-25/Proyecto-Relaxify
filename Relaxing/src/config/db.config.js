@@ -1,14 +1,24 @@
-const mysql = require('mysql2');
+const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-const connection = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.BD_USER,
-    passwort: process.env.BD_PASSWORD,
-    database: process.env.BD_NAME,
-    waiForConnection: true,
-    connectionLimit: 10,
-    queueLimit: 0
+const db = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
 });
 
-module.exports = connection.promise();
+// Test de conexión 
+(async () => {
+  try {
+    const [rows] = await db.query('SELECT NOW() AS fecha');
+    console.log(`Conectado a RelaxifyDB - Hora actual: ${rows[0].fecha}`);
+  } catch (err) {
+    console.error('Error de conexión a la base de datos:', err.message);
+  }
+})();
+
+module.exports = db;

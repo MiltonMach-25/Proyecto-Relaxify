@@ -33,14 +33,14 @@ exports.detalles = async (id) => {
         'SELECT * FROM reportes WHERE id = ?',
         [id]
     );
-    return rows[0]; // Devuelve undefined si no existe
+    return rows[0];
 };
 
-// Descargar reporte (simulado, retorna info)
+// Descargar un reporte
 exports.descargar = async (id) => {
     const [rows] = await db.execute(
         'SELECT * FROM reportes WHERE id = ?',
         [id]
     );
-    return rows[0]; // Devuelve undefined si no existe
+    return rows[0];
 };

@@ -1,7 +1,7 @@
 const db = require('../config/db.config');
 
 // Listar todos los registros biométricos
-exports.getAllDatos = async () => {
+exports.listarDatos = async () => {
     const [rows] = await db.execute('SELECT * FROM datos_biometricos ORDER BY fecha DESC');
     return rows;
 };
@@ -16,7 +16,7 @@ exports.subirDatos = async ({ userId, ritmo, presion, sueno }) => {
 };
 
 // Editar registro biométrico
-exports.updateDato = async (id, { ritmo, presion, sueno }) => {
+exports.editarDato = async (id, { ritmo, presion, sueno }) => {
     const [result] = await db.execute(
         'UPDATE datos_biometricos SET ritmo_cardiaco = ?, presion = ?, sueno = ? WHERE id = ?',
         [ritmo, presion, sueno, id]
@@ -87,5 +87,5 @@ exports.exportarDatos = async (userId) => {
         'SELECT * FROM datos_biometricos WHERE user_id = ? ORDER BY fecha DESC',
         [userId]
     );
-    return rows; // Preparados para exportación
+    return rows;
 };

@@ -3,7 +3,7 @@ const datosService = require('../services/datos.service');
 // Listar todos los registros biométricos
 exports.listarDatos = async (req, res) => {
     try {
-        const datos = await datosService.getAllDatos();
+        const datos = await datosService.listarDatos();
         res.status(200).json(datos);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener registros biométricos", error });
@@ -23,7 +23,7 @@ exports.subirDatos = async (req, res) => {
 // Editar registro biométrico
 exports.editarDato = async (req, res) => {
     try {
-        const actualizado = await datosService.updateDato(req.params.id, req.body);
+        const actualizado = await datosService.editarDato(req.params.id, req.body);
         if (!actualizado.actualizado) return res.status(404).json({ message: "Registro no encontrado" });
         res.status(200).json(actualizado);
     } catch (error) {
@@ -32,7 +32,7 @@ exports.editarDato = async (req, res) => {
 };
 
 // Eliminar registro biométrico
-exports.eliminarDato = async (req, res) => {
+exports.deleteDato = async (req, res) => {
     try {
         const eliminado = await datosService.deleteDato(req.params.id);
         if (!eliminado.eliminado) return res.status(404).json({ message: "Registro no encontrado" });
@@ -43,7 +43,7 @@ exports.eliminarDato = async (req, res) => {
 };
 
 // Ver análisis automático de IA
-exports.verAnalisis = async (req, res) => {
+exports.getAnalisis = async (req, res) => {
     try {
         const analisis = await datosService.getAnalisis(req.params.id);
         res.status(200).json(analisis);
@@ -53,7 +53,7 @@ exports.verAnalisis = async (req, res) => {
 };
 
 // Consultar historial de ritmo cardíaco
-exports.verRitmo = async (req, res) => {
+exports.getRitmo = async (req, res) => {
     try {
         const ritmo = await datosService.getRitmo(req.params.id);
         res.status(200).json(ritmo);
@@ -74,7 +74,7 @@ exports.compararDatos = async (req, res) => {
 };
 
 // Mostrar tendencias de salud
-exports.verTendencias = async (req, res) => {
+exports.getTendencias = async (req, res) => {
     try {
         const tendencias = await datosService.getTendencias(req.params.id);
         res.status(200).json(tendencias);
@@ -84,7 +84,7 @@ exports.verTendencias = async (req, res) => {
 };
 
 // Ver recomendaciones personalizadas
-exports.verRecomendaciones = async (req, res) => {
+exports.getRecomendaciones = async (req, res) => {
     try {
         const recomendaciones = await datosService.getRecomendaciones(req.params.id);
         res.status(200).json(recomendaciones);

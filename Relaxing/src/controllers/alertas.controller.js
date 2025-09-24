@@ -1,16 +1,14 @@
 const alertasService = require('../services/alertas.service');
 
-// Crear nueva alerta
 exports.crearAlerta = async (req, res) => {
     try {
-        const alerta = await alertasService.nuevaAlerta(req.body);
+        const alerta = await alertasService.crearAlerta(req.body);
         res.status(201).json(alerta);
     } catch (error) {
         res.status(500).json({ message: "Error al crear alerta", error });
     }
 };
 
-// Marcar alerta como resuelta
 exports.resolverAlerta = async (req, res) => {
     try {
         const resultado = await alertasService.resolverAlerta(req.params.id);
@@ -20,7 +18,6 @@ exports.resolverAlerta = async (req, res) => {
     }
 };
 
-// Eliminar alerta
 exports.eliminarAlerta = async (req, res) => {
     try {
         const resultado = await alertasService.eliminarAlerta(req.params.id);
@@ -30,10 +27,9 @@ exports.eliminarAlerta = async (req, res) => {
     }
 };
 
-// Consultar historial de alertas
 exports.verHistorial = async (req, res) => {
     try {
-        const historial = await alertasService.getHistorial();
+        const historial = await alertasService.verHistorial(req.params.userId);
         res.status(200).json(historial);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener historial de alertas", error });

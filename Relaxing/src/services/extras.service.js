@@ -13,7 +13,7 @@ exports.getAyuda = async () => {
 };
 
 // Enviar consulta a soporte
-exports.enviarConsulta = async (consultaData) => {
+exports.consultaData = async (consultaData) => {
     const { userId, asunto, mensaje } = consultaData;
     const [result] = await db.execute(
         'INSERT INTO extras_contacto (user_id, asunto, mensaje, fecha) VALUES (?, ?, ?, NOW())',

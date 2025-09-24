@@ -3,7 +3,7 @@ const relaxService = require('../services/relax.service');
 // Ver ejercicios de relajación
 exports.verEjercicios = async (req, res) => {
     try {
-        const ejercicios = await relaxService.findAllEjercicios();
+        const ejercicios = await relaxService.verEjercicios();
         res.status(200).json(ejercicios);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener ejercicios", error });
@@ -13,7 +13,7 @@ exports.verEjercicios = async (req, res) => {
 // Crear un nuevo ejercicio
 exports.nuevoEjercicio = async (req, res) => {
     try {
-        const ejercicio = await relaxService.createEjercicio(req.body);
+        const ejercicio = await relaxService.nuevoEjercicio(req.body);
         res.status(201).json(ejercicio);
     } catch (error) {
         res.status(500).json({ message: "Error al crear ejercicio", error });
@@ -23,7 +23,7 @@ exports.nuevoEjercicio = async (req, res) => {
 // Editar ejercicio
 exports.editarEjercicio = async (req, res) => {
     try {
-        const actualizado = await relaxService.updateEjercicio(req.params.id, req.body);
+        const actualizado = await relaxService.editarEjercicio(req.params.id, req.body);
         if (!actualizado) return res.status(404).json({ message: "Ejercicio no encontrado" });
         res.status(200).json({ message: "Ejercicio actualizado correctamente" });
     } catch (error) {
@@ -34,7 +34,7 @@ exports.editarEjercicio = async (req, res) => {
 // Eliminar ejercicio
 exports.eliminarEjercicio = async (req, res) => {
     try {
-        const eliminado = await relaxService.removeEjercicio(req.params.id);
+        const eliminado = await relaxService.eliminarEjercicio(req.params.id);
         if (!eliminado) return res.status(404).json({ message: "Ejercicio no encontrado" });
         res.status(200).json({ message: "Ejercicio eliminado correctamente" });
     } catch (error) {
@@ -45,7 +45,7 @@ exports.eliminarEjercicio = async (req, res) => {
 // Escuchar música relajante
 exports.verMusica = async (req, res) => {
     try {
-        const musica = await relaxService.getMusica();
+        const musica = await relaxService.verMusica();
         res.status(200).json(musica);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener música", error });
@@ -55,7 +55,7 @@ exports.verMusica = async (req, res) => {
 // Ver meditaciones guiadas
 exports.verMeditaciones = async (req, res) => {
     try {
-        const meditaciones = await relaxService.getMeditaciones();
+        const meditaciones = await relaxService.verMeditaciones();
         res.status(200).json(meditaciones);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener meditaciones", error });
@@ -65,7 +65,7 @@ exports.verMeditaciones = async (req, res) => {
 // Acceder a ejercicios de respiración
 exports.verRespiracion = async (req, res) => {
     try {
-        const ejercicios = await relaxService.getRespiracion();
+        const ejercicios = await relaxService.verRespiracion();
         res.status(200).json(ejercicios);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener ejercicios de respiración", error });
@@ -75,7 +75,7 @@ exports.verRespiracion = async (req, res) => {
 // Participar en reto de 30 días
 exports.verReto30Dias = async (req, res) => {
     try {
-        const reto = await relaxService.getReto30Dias();
+        const reto = await relaxService.verReto30Dias();
         res.status(200).json(reto);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener reto", error });
@@ -85,7 +85,7 @@ exports.verReto30Dias = async (req, res) => {
 // Consultar historial de sesiones
 exports.verSesiones = async (req, res) => {
     try {
-        const sesiones = await relaxService.getSesiones(req.params.id);
+        const sesiones = await relaxService.verSesiones(req.params.id);
         res.status(200).json(sesiones);
     } catch (error) {
         res.status(500).json({ message: "Error al obtener sesiones", error });
@@ -95,7 +95,7 @@ exports.verSesiones = async (req, res) => {
 // Generar sesión personalizada
 exports.crearSesion = async (req, res) => {
     try {
-        const sesion = await relaxService.createSesion(req.body);
+        const sesion = await relaxService.crearSesion(req.body);
         res.status(201).json(sesion);
     } catch (error) {
         res.status(500).json({ message: "Error al crear sesión", error });

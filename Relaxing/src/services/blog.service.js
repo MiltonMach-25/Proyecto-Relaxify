@@ -1,13 +1,13 @@
 const db = require('../config/db.config');
 
 // Ver artículos del blog
-exports.getArticulos = async () => {
+exports.verArticulos = async () => {
     const [rows] = await db.execute('SELECT * FROM blog_articulos ORDER BY fecha DESC');
     return rows;
 };
 
 // Crear un nuevo artículo
-exports.nuevoArticulo = async ({ titulo, contenido, categoria, autorId, fecha }) => {
+exports.crearArticulo = async ({ titulo, contenido, categoria, autorId, fecha }) => {
     const [result] = await db.execute(
         'INSERT INTO blog_articulos (titulo, contenido, categoria, autor_id, fecha) VALUES (?, ?, ?, ?, ?)',
         [titulo, contenido, categoria, autorId, fecha]
@@ -26,21 +26,18 @@ exports.editarArticulo = async (id, { titulo, contenido, categoria }) => {
 
 // Eliminar un artículo
 exports.eliminarArticulo = async (id) => {
-    const [result] = await db.execute(
-        'DELETE FROM blog_articulos WHERE id = ?',
-        [id]
-    );
+    const [result] = await db.execute('DELETE FROM blog_articulos WHERE id = ?', [id]);
     return { eliminado: result.affectedRows > 0, id };
 };
 
 // Ver categorías del blog
-exports.getCategorias = async () => {
+exports.verCategorias = async () => {
     const [rows] = await db.execute('SELECT * FROM blog_categorias ORDER BY nombre ASC');
     return rows;
 };
 
 // Ver comentarios del blog
-exports.getComentarios = async () => {
+exports.verComentarios = async () => {
     const [rows] = await db.execute('SELECT * FROM blog_comentarios ORDER BY fecha ASC');
     return rows;
 };

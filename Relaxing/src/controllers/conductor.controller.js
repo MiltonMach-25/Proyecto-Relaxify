@@ -1,7 +1,7 @@
 const conductorService = require('../services/conductor.service');
 
 // Ver estado actual del conductor
-exports.verEstado = async (req, res) => {
+exports.getEstado = async (req, res) => {
     try {
         const estado = await conductorService.getEstado(req.params.id);
         res.status(200).json(estado);
@@ -11,7 +11,7 @@ exports.verEstado = async (req, res) => {
 };
 
 // Consultar historial de alertas
-exports.verHistorial = async (req, res) => {
+exports.getHistorial = async (req, res) => {
     try {
         const historial = await conductorService.getHistorial(req.params.id);
         res.status(200).json(historial);
@@ -41,7 +41,7 @@ exports.activarModo = async (req, res) => {
 };
 
 // Recomendaciones de descanso
-exports.verDescanso = async (req, res) => {
+exports.getDescanso = async (req, res) => {
     try {
         const descanso = await conductorService.getDescanso(req.params.id);
         res.status(200).json(descanso);
@@ -51,7 +51,7 @@ exports.verDescanso = async (req, res) => {
 };
 
 // Mostrar rutas seguras
-exports.verRutaSegura = async (req, res) => {
+exports.getRutaSegura = async (req, res) => {
     try {
         const rutas = await conductorService.getRutaSegura();
         res.status(200).json(rutas);

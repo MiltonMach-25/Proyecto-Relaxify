@@ -1,40 +1,40 @@
 const db = require('../config/db.config');
 
 // Listar todos los usuarios registrados
-exports.findAll = async () => {
-    const [rows] = await db.execute('SELECT * FROM user');
+exports.listarUsuarios = async () => {
+    const [rows] = await db.execute('SELECT * FROM usuarios');
     return rows;
 };
 
 // Consultar perfil de usuario por id
-exports.findById = async (id) => {
-    const [rows] = await db.execute('SELECT * FROM user WHERE id = ?', [id]);
+exports.perfilUsuario = async (id) => {
+    const [rows] = await db.execute('SELECT * FROM usuarios WHERE id = ?', [id]);
     return rows[0];
 };
 
 // Actualizar información de usuario
-exports.update = async (id, updatedUser) => {
+exports.actualizarUsuario = async (id, { nombre, correo }) => {
     const [result] = await db.execute(
-        'UPDATE user SET nombre = ?, correo = ? WHERE id = ?',
-        [updatedUser.nombre, updatedUser.correo, id]
+        'UPDATE usuarios SET nombre = ?, correo = ? WHERE id = ?',
+        [nombre, correo, id]
     );
     return result.affectedRows > 0;
 };
 
 // Eliminar usuario
-exports.remove = async (id) => {
-    const [result] = await db.execute('DELETE FROM user WHERE id = ?', [id]);
+exports.eliminarUsuario = async (id) => {
+    const [result] = await db.execute('DELETE FROM usuarios WHERE id = ?', [id]);
     return result.affectedRows > 0;
 };
 
 // Ver preferencias de usuario
-exports.getPreferencias = async (id) => {
+exports.verPreferencias = async (id) => {
     const [rows] = await db.execute('SELECT * FROM preferencias WHERE user_id = ?', [id]);
     return rows[0];
 };
 
 // Configurar notificaciones
-exports.setNotificaciones = async (id, notificaciones) => {
+exports.configurarNotificaciones = async (id, notificaciones) => {
     const [result] = await db.execute(
         'UPDATE preferencias SET notificaciones = ? WHERE user_id = ?',
         [notificaciones, id]
@@ -43,15 +43,15 @@ exports.setNotificaciones = async (id, notificaciones) => {
 };
 
 // Ver conexiones con amigos
-exports.getConexiones = async (id) => {
+exports.verConexiones = async (id) => {
     const [rows] = await db.execute('SELECT * FROM conexiones WHERE user_id = ?', [id]);
     return rows;
 };
 
 // Actualizar estado visible
-exports.setEstado = async (id, estado) => {
+exports.cambiarEstado = async (id, estado) => {
     const [result] = await db.execute(
-        'UPDATE user SET estado_visible = ? WHERE id = ?',
+        'UPDATE usuarios SET estado_visible = ? WHERE id = ?',
         [estado, id]
     );
     return result.affectedRows > 0;

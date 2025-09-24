@@ -29,13 +29,13 @@ exports.update = async (id, updatedProducto) => {
         'UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, stock = ? WHERE id = ?',
         [nombre, descripcion, precio, stock, id]
     );
-    return { actualizado: result.affectedRows > 0, id };
+    return result.affectedRows > 0;
 };
 
 // Eliminar un producto
 exports.remove = async (id) => {
     const [result] = await db.execute('DELETE FROM productos WHERE id = ?', [id]);
-    return { eliminado: result.affectedRows > 0, id };
+    return result.affectedRows > 0;
 };
 
 // Ver carrito de compras de un usuario
@@ -53,7 +53,7 @@ exports.pago = async (userId, total) => {
         'INSERT INTO pagos (user_id, total, fecha) VALUES (?, ?, NOW())',
         [userId, total]
     );
-    return { id: result.insertId, user_id: userId, total };
+    return { id: result.insertId, userId, total };
 };
 
 // Ver historial de compras de un usuario

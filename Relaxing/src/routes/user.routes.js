@@ -1,15 +1,15 @@
-
 const express = require('express');
 const router = express.Router();
-const usersController = require('../controllers/users.controller');
+const userController = require('../controllers/user.controller');
 
-router.get('/', usersController.listarUsuarios);
-router.get('/:id', usersController.perfilUsuario);
-router.put('/:id/update', usersController.actualizarUsuario);
-router.delete('/:id/remove', usersController.eliminarUsuario);
-router.get('/:id/preferencias', usersController.verPreferencias);
-router.put('/:id/notificaciones', usersController.configurarNotificaciones);
-router.get('/:id/conexiones', usersController.verConexiones);
-router.put('/:id/estado', usersController.actualizarEstado);
+// Rutas de usuario
+router.get('/', userController.listarUsuarios);
+router.get('/:id', userController.perfilUsuario);
+router.put('/:id', userController.actualizarUsuario);
+router.delete('/:id', userController.eliminarUsuario);
+router.get('/:id/preferencias', userController.verPreferencias);
+router.put('/:id/notificaciones', userController.configurarNotificaciones);
+router.get('/:id/conexiones', userController.verConexiones);
+router.put('/:id/estado', userController.cambiarEstado);
 
 module.exports = router;

@@ -2,10 +2,19 @@ const express = require('express');
 const router = express.Router();
 const reportesController = require('../controllers/reportes.controller');
 
-router.post('/nuevo', reportesController.nuevoReporte);
-router.put('/:id/editar', reportesController.editarReporte);
-router.delete('/:id/eliminar', reportesController.eliminarReporte);
-router.get('/:id/detalles', reportesController.detallesReporte);
-router.get('/descargar/:id', reportesController.descargarReporte);
+// Generar un nuevo reporte
+router.post('/nuevo', reportesController.nuevo);
+
+// Editar un reporte
+router.put('/:id/editar', reportesController.editar);
+
+// Eliminar un reporte
+router.delete('/:id/eliminar', reportesController.eliminar);
+
+// Ver detalles de un reporte
+router.get('/:id/detalles', reportesController.detalles);
+
+// Descargar reporte
+router.get('/descargar/:id', reportesController.descargar);
 
 module.exports = router;

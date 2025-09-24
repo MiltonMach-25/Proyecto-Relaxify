@@ -1,63 +1,55 @@
 const db = require('../config/db.config');
 
-// Listar todos los eventos
-exports.findAll = async () => {
-    const [rows] = await db.execute('SELECT * FROM eventos ORDER BY fecha ASC');
+// Listar eventos
+exports.listarEventos = async () => {
+    const [rows] = await db.execute('SELECT * FROM eventos');
     return rows;
 };
 
-// Buscar evento por ID
-exports.findById = async (id) => {
-    const [rows] = await db.execute('SELECT * FROM eventos WHERE id = ?', [id]);
-    return rows[0];
-};
-
-// Crear un nuevo evento
-exports.create = async (newEvent) => {
-    const { nombre, fecha, lugar, descripcion } = newEvent;
+// Crear evento
+exports.crearEvento = async (nuevoEvento) => {
     const [result] = await db.execute(
-        'INSERT INTO eventos (nombre, fecha, lugar, descripcion) VALUES (?, ?, ?, ?)',
-        [nombre, fecha, lugar, descripcion]
+        'INSERT INTO eventos (nombre, descripcion, fecha, lugar) VALUES (?, ?, ?, ?)',
+        [nuevoEvento.nombre, nuevoEvento.descripcion, nuevoEvento.fecha, nuevoEvento.lugar]
     );
-    return { id: result.insertId, ...newEvent };
+    return { id: result.insertId, ...nuevoEvento };
 };
 
-// Editar un evento
-exports.update = async (id, updatedEvent) => {
-    const { nombre, fecha, lugar, descripcion } = updatedEvent;
+// Editar evento
+exports.editarEvento = async (id, data) => {
     const [result] = await db.execute(
-        'UPDATE eventos SET nombre = ?, fecha = ?, lugar = ?, descripcion = ? WHERE id = ?',
-        [nombre, fecha, lugar, descripcion, id]
+        'UPDATE eventos SET nombre = ?, descripcion = ?, fecha = ?, lugar = ? WHERE id = ?',
+        [data.nombre, data.descripcion, data.fecha, data.lugar, id]
     );
-    return { actualizado: result.affectedRows > 0, id };
+    return result.affectedRows > 0;
 };
 
-// Eliminar un evento
-exports.remove = async (id) => {
+// Eliminar evento
+exports.eliminarEvento = async (id) => {
     const [result] = await db.execute('DELETE FROM eventos WHERE id = ?', [id]);
-    return { eliminado: result.affectedRows > 0, id };
+    return result.affectedRows > 0;
 };
 
 // Inscribirse a un evento
-exports.inscribirse = async (id, userId) => {
+exports.inscribirse = async (eventoId, userId) => {
     const [result] = await db.execute(
-        'INSERT INTO inscripciones (evento_id, user_id) VALUES (?, ?)',
-        [id, userId]
+        'INSERT INTO inscripciones (evento_id, usuario_id) VALUES (?, ?)',
+        [eventoId, userId]
     );
-    return { id: result.insertId, evento_id: id, user_id: userId };
+    return { id: result.insertId, eventoId, userId };
 };
 
-// Cancelar inscripción a un evento
-exports.cancelar = async (id, userId) => {
+// Cancelar inscripción
+exports.cancelarInscripcion = async (eventoId, userId) => {
     const [result] = await db.execute(
-        'DELETE FROM inscripciones WHERE evento_id = ? AND user_id = ?',
-        [id, userId]
+        'DELETE FROM inscripciones WHERE evento_id = ? AND usuario_id = ?',
+        [eventoId, userId]
     );
-    return { cancelado: result.affectedRows > 0, evento_id: id, user_id: userId };
+    return result.affectedRows > 0;
 };
 
-// Ver calendario de eventos
-exports.calendario = async () => {
+// Ver calendario
+exports.getCalendario = async () => {
     const [rows] = await db.execute(
         'SELECT id, nombre, fecha FROM eventos ORDER BY fecha ASC'
     );

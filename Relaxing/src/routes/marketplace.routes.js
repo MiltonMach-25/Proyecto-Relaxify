@@ -8,7 +8,8 @@ router.post('/nuevo', marketplaceController.create);
 router.put('/:id/editar', marketplaceController.update);
 router.delete('/:id/eliminar', marketplaceController.remove);
 
-router.get('/carrito', marketplaceController.carrito);
+// Carrito, pagos e historial
+router.get('/carrito/:userId', marketplaceController.carrito);
 router.post('/pago', marketplaceController.pago);
 router.get('/historial/:userId', marketplaceController.historial);
 
